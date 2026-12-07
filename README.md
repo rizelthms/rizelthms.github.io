@@ -1,10 +1,10 @@
-# rizel — annotated
+# Rizel Thomas
 
 My portfolio. It's my CV lying on a desk, with the story behind each line written in the margin.
 
 I'm a software engineer at IACT in the Netherlands. I'm Indian and grew up in the UAE, so you'll find a little of all three places on the page.
 
-**See it live:** https://rizelthms.github.io/rizel-annotated/
+**See it live:** https://rizelthms.github.io/
 
 ## What you'll find
 
