@@ -163,8 +163,6 @@ onTheme(() => {
 })
 syncLamp()
 
-document.querySelector('[data-action="print"]')!.addEventListener('click', () => print())
-
 greetDevelopers(order.length)
 
 /* ---------- the desk ---------- */

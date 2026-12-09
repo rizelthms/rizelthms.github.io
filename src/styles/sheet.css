@@ -441,6 +441,7 @@ button {
 }
 .cv-foot__print {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   gap: 0.45rem;
   font: 500 0.8rem/1 var(--font-mono);
