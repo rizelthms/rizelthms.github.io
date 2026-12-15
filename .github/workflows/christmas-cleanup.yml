@@ -1,0 +1,85 @@
+# Puts Christmas away on 1 January.
+#
+# Christmas lives on the `christmas` branch and is merged into main each
+# December. This undoes those merges on main (the history stays, and the
+# branch keeps everything for next year), then redeploys the site.
+# If there's nothing to put away, it does nothing.
+#
+# To run it early: Actions → Put Christmas away → Run workflow.
+name: Put Christmas away
+
+on:
+  schedule:
+    - cron: '5 0 1 1 *' # 00:05 UTC on 1 January, 01:05 in the Netherlands
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the revert to main
+  actions: write # start the deploy afterwards
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Undo this season's Christmas merges
+        id: revert
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ ! -e src/season.ts ]; then
+            echo 'Christmas is already put away. Nothing to do.'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch origin christmas
+
+          # merges into main from the last few months that mention Christmas
+          # (a plain "git merge christmas" does) and brought in work from the
+          # christmas branch, newest first
+          merges=()
+          for m in $(git rev-list --merges --first-parent --since='4 months ago' -i --grep=christmas HEAD); do
+            if git merge-base --is-ancestor "$m^2" origin/christmas; then merges+=("$m"); fi
+          done
+          if [ ${#merges[@]} -eq 0 ]; then
+            echo 'No Christmas merges on main. Nothing to put away.'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          for m in "${merges[@]}"; do
+            echo "Reverting $(git log -1 --format='%h %s' "$m")"
+            # skip one that was already undone by hand
+            git revert -m 1 --no-edit "$m" || { git revert --abort; echo '  already undone, skipping'; }
+          done
+          if git diff --quiet origin/main HEAD; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.revert.outputs.changed == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check the site still builds
+        if: steps.revert.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Push and redeploy
+        if: steps.revert.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin HEAD:main
+          # a push made by this workflow doesn't start other workflows, so start the deploy by hand
+          gh workflow run deploy.yml --ref main
