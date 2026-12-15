@@ -899,6 +899,7 @@
 }
 .song__title {
   margin-top: 0.15rem;
+  text-wrap: balance;
   font: 800 1.35rem/1 var(--font-display);
   letter-spacing: -0.02em;
 }
@@ -962,7 +963,7 @@
 
 [data-theme='pixels'] .song__sleeve {
   background:
-    linear-gradient(transparent 52%, rgb(38 35 58 / 0.94) 52%),
+    linear-gradient(transparent 45%, rgb(38 35 58 / 0.94) 45%),
     radial-gradient(circle, #8ef0d1 0 1.4px, transparent 2px) 0 0 / 14px 14px,
     radial-gradient(circle, rgb(255 79 163 / 0.6) 0 1.2px, transparent 1.8px) 7px 7px / 14px 14px,
     #15131f;
@@ -971,6 +972,15 @@
 [data-theme='pixels'] .song__artist,
 [data-theme='pixels'] .song__month {
   color: var(--ink-soft);
+}
+/* the typewriter font is wider: size it down so the title fits in two lines and the artist in one */
+[data-theme='pixels'] .song__title {
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+}
+[data-theme='pixels'] .song__artist {
+  font-size: 0.66rem;
+  letter-spacing: -0.02em;
 }
 
 @media (min-width: 1100px) {
