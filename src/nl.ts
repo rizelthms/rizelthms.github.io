@@ -128,8 +128,8 @@ export const NL: Record<string, string> = {
   'Let’s connect.': 'Laten we kennismaken.',
   'Greetings from the Netherlands': 'Groetjes uit Nederland',
   'Thanks for reading this far.': 'Bedankt dat je zo ver hebt gelezen.',
-  'Got an idea, a side project, or just want to talk? Send me a message.':
-    'Heb je een idee, een zijproject, of wil je gewoon even praten? Stuur me een bericht.',
+  'Got an idea, or just want to talk? Send me a message.':
+    'Heb je een idee, of wil je gewoon even praten? Stuur me een bericht.',
   'I’d love to hear from you.': 'Ik hoor graag van je.',
   'To:': 'Aan:',
   you: 'jou',
