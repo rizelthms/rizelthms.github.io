@@ -1,0 +1,71 @@
+/* ---------- Christmas, through December (see season.ts) ---------- */
+
+/* Snow: each flake is its own small box that falls on the GPU, so the page
+   underneath never has to be redrawn. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snow i {
+  position: absolute;
+  top: -2vh;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgb(120 140 170 / 0.55);
+  opacity: 0.85;
+  animation: snow-fall var(--fall) linear infinite;
+}
+@keyframes snow-fall {
+  to {
+    translate: var(--drift) 104vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+@media print {
+  .snow {
+    display: none;
+  }
+}
+
+/* The song sleeve as a Christmas record: red, with snow dots and a candy-cane band. */
+[data-season='christmas'] .song__sleeve {
+  background:
+    linear-gradient(transparent 52%, rgb(255 253 246 / 0.94) 52%),
+    radial-gradient(circle, #fff 0 1.6px, transparent 2.2px) 0 0 / 14px 14px,
+    radial-gradient(circle, rgb(255 214 102 / 0.8) 0 1.2px, transparent 1.8px) 7px 7px / 14px 14px,
+    #b3122e;
+}
+[data-season='christmas'] .song__sleeve::before {
+  background: repeating-linear-gradient(-45deg, #fff 0 6px, #1f7a4d 6px 12px);
+}
+/* a sprig of holly in the top corner */
+[data-season='christmas'] .song__sleeve::after {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%231f7a4d' d='M20 22C14 24 6 22 3 15c4 1 5-2 8-1 1-3 4-3 6-1 2-1 4 1 3 9ZM20 22c4-5 12-8 18-4-4 2-3 5-6 6 1 3-1 5-4 5-1 3-4 3-8-7Z'/%3E%3Cpath fill='none' stroke='%23155c39' stroke-width='.8' d='M5 16c5 3 10 5 15 6M36 18c-5 1-11 2-16 4'/%3E%3Ccircle cx='18' cy='23' r='3.4' fill='%23e3263f'/%3E%3Ccircle cx='23' cy='25' r='3.4' fill='%23c81d35'/%3E%3Ccircle cx='20' cy='19.5' r='3.2' fill='%23ef3a50'/%3E%3Ccircle cx='19' cy='18.6' r='.9' fill='%23fff' opacity='.7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  rotate: 12deg;
+}
+[data-season='christmas'] .song__label {
+  fill: #1f7a4d;
+}
+[data-season='christmas'][data-theme='pixels'] .song__sleeve {
+  background:
+    linear-gradient(transparent 52%, rgb(38 35 58 / 0.94) 52%),
+    radial-gradient(circle, #fff 0 1.4px, transparent 2px) 0 0 / 14px 14px,
+    radial-gradient(circle, rgb(255 214 102 / 0.7) 0 1.2px, transparent 1.8px) 7px 7px / 14px 14px,
+    #7a0f22;
+}

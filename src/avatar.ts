@@ -7,6 +7,8 @@
  * (the hair, the sparkle, the waving arm) each get a box of their own, which
  * the GPU can move without the browser redrawing the face every frame.
  */
+import { isChristmas } from './season'
+
 const SKIN = '#c88a62'
 const HAIR = '#2a1712'
 
@@ -57,7 +59,21 @@ const FACE = layer(`
 
 const SPARKLE = layer(`<path transform="translate(81 23)" fill="#fff" d="${SPARK}"/>`, 'av-spark')
 
-export const AVATAR = `<span class="av">${BACKDROP}${HAIR_BACK}${FACE}${SPARKLE}</span>`
+/** A Santa hat for December, tipped to one side, its tip flopping over to the right. */
+const HAT = layer(`<g transform="rotate(-9 50 24)">
+  <path fill="#d7263d" d="M29 25C31 10 44 2 58 3c10 1 18 6 21 15-5-3-10-4-13-2 2 3 3 6 3 9Z"/>
+  <path fill="#a8162b" d="M58 3c10 1 18 6 21 15-5-3-10-4-13-2-2-6-5-10-8-13Z" opacity=".6"/>
+  <path fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".35" d="M37 18c3-6 8-10 14-11"/>
+  <rect x="25" y="21" width="50" height="9" rx="4.5" fill="#fffaf2"/>
+  <path fill="none" stroke="#e7dccb" stroke-width="1" stroke-linecap="round" d="M30 27h40"/>
+  <circle cx="79.5" cy="19" r="5" fill="#fffaf2"/>
+  <circle cx="78" cy="17.5" r="1.6" fill="#fff"/>
+</g>`)
+
+/** In December the hat goes on and the sparkle makes way for its pompom. */
+const TOP = isChristmas() ? HAT : SPARKLE
+
+export const AVATAR = `<span class="av">${BACKDROP}${HAIR_BACK}${FACE}${TOP}</span>`
 
 /** The same me, waving goodbye from the stamp on the back of the postcard. */
 const ARM = layer(
@@ -71,7 +87,7 @@ const ARM = layer(
   'av-wave',
 )
 
-export const AVATAR_WAVE = `<span class="av">${BACKDROP}${HAIR_BACK}${FACE}${SPARKLE}${ARM}</span>`
+export const AVATAR_WAVE = `<span class="av">${BACKDROP}${HAIR_BACK}${FACE}${TOP}${ARM}</span>`
 
 /**
  * Every avatar on screen blinks now and then. A looping CSS blink would keep
