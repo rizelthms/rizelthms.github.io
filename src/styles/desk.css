@@ -882,8 +882,15 @@
   outline: 2px solid var(--marker-ink);
   outline-offset: 3px;
 }
+/* on a paper label of its own, so it reads over the band and the print */
 .song__kicker {
+  position: relative; /* above the band */
+  justify-self: start;
   margin-bottom: 0.3rem; /* room for the handwriting's tails above the date */
+  padding: 0.05rem 0.4rem 0.15rem;
+  border-radius: 3px;
+  background: rgb(255 253 246 / 0.94);
+  box-shadow: 0 2px 4px -2px rgb(40 30 20 / 0.35);
   font: 500 min(1.15rem, 10.5cqi)/1.05 var(--font-hand);
   white-space: nowrap; /* one line, shrinking on a small sleeve rather than wrapping under the band */
   color: var(--marker-ink);
