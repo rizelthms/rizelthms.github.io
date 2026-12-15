@@ -860,7 +860,7 @@
   padding: 0.9rem;
   border-radius: 3px;
   background:
-    linear-gradient(transparent 52%, rgb(255 253 246 / 0.92) 52%),
+    linear-gradient(transparent 45%, rgb(255 253 246 / 0.92) 45%),
     radial-gradient(circle, #2b2a8c 0 1.6px, transparent 2.2px) 0 0 / 14px 14px,
     radial-gradient(circle, rgb(214 25 122 / 0.55) 0 1.2px, transparent 1.8px) 7px 7px / 14px 14px,
     #efe2c8;
@@ -874,7 +874,7 @@
 .song__sleeve::before {
   content: '';
   position: absolute;
-  inset: 44% 0 auto;
+  inset: calc(45% - 0.55rem) 0 auto; /* sits on the seam, the cream panel starts right under it */
   height: 0.55rem;
   background: var(--marker);
 }
@@ -885,7 +885,7 @@
 /* written just above the band rather than across it, so the band never hides it */
 .song__kicker {
   position: relative;
-  margin-bottom: calc(0.3rem + 9cqi);
+  margin-bottom: calc(1.2rem + 9cqi);
   text-shadow: 0 0 2px #efe2c8, 0 0 4px #efe2c8, 0 0 7px #efe2c8; /* a glow in the sleeve colour hides the print behind the words */
   font: 500 min(1.15rem, 10.5cqi)/1.05 var(--font-hand);
   white-space: nowrap; /* one line, shrinking on a small sleeve rather than wrapping under the band */
