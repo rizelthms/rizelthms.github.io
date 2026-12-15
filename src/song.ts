@@ -14,10 +14,10 @@ import { isMuted, onMute } from './sounds'
 
 export const SONG = {
   month: '2026-12',
-  link: 'https://open.spotify.com/track/0oQshbv1BFLZ61b1tQ4Eqg',
-  title: 'This Boy',
-  artist: 'The Beatles',
-  note: { en: 'so tender, it melts my heart every single time', nl: 'zo teder, het raakt mijn hart elke keer weer' },
+  link: 'https://open.spotify.com/track/0asgUXDrY7oWmFSllqoTo8',
+  title: 'Happy Xmas (War Is Over)',
+  artist: 'John Lennon & Yoko Ono',
+  note: { en: 'on repeat till the end of December', nl: 'op repeat tot eind december' },
 }
 
 const VINYL = `<svg viewBox="0 0 100 100">

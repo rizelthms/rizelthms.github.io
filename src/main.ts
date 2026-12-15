@@ -13,6 +13,7 @@ import './styles/wipe.css'
 import './styles/intro.css'
 import './styles/cursor.css'
 import './styles/reward.css'
+import './styles/season.css'
 import './styles/print.css'
 
 import { highlight, setupHighlighter } from './highlighter'
@@ -33,6 +34,7 @@ import { setupClock } from './clock'
 import { setupGreeting } from './greet'
 import { setupCursor } from './cursor'
 import { AVATAR, blinkNowAndThen } from './avatar'
+import { setupSeason } from './season'
 import { getLang, onLang, setLang, tr, translate } from './i18n'
 import { setupKarak } from './karak'
 import { setupSounds, thump } from './sounds'
@@ -223,6 +225,7 @@ cvAvatar.querySelector('[data-avatar]')!.innerHTML = AVATAR
 cvAvatar.addEventListener('click', () => openStory('roots'))
 
 setupCursor()
+setupSeason()
 sleepOffscreen()
 blinkNowAndThen()
 playIntro()
