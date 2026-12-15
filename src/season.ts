@@ -1,8 +1,7 @@
 /**
  * Christmas, all through December: the avatar wears a Santa hat, the song
  * sleeve turns red and green, a little snow drifts down the page, and a click
- * on an empty bit of the desk throws a snowball at it. A string of fairy lights
- * hangs across the top, and they glow when the lamp is switched off.
+ * on an empty bit of the desk throws a snowball at it.
  * On 1 January it all goes away by itself, and it comes back next December.
  */
 import { splat } from './sounds'
@@ -16,35 +15,10 @@ export function setupSeason() {
   if (!isChristmas()) return
   document.documentElement.dataset.season = 'christmas'
   letItSnow()
-  hangLights()
   document.addEventListener('click', (e) => {
     if (e.button !== 0 || !onEmptyDesk(e.target)) return
     throwSnowball(e.clientX, e.clientY)
   })
-}
-
-const SWAGS = 6
-const BULBS_PER_SWAG = 4
-const SAG = 22 // how far each swag droops, out of a 40-high box
-
-/** Fairy lights strung in swags across the top of the page. */
-function hangLights() {
-  const lights = document.createElement('div')
-  lights.className = 'fairy-lights'
-  lights.setAttribute('aria-hidden', 'true')
-  const w = 100 / SWAGS
-  const wire = Array.from({ length: SWAGS }, (_, i) => `M${i * w} 4Q${(i + 0.5) * w} ${4 + 2 * SAG} ${(i + 1) * w} 4`).join('')
-  let bulbs = ''
-  for (let i = 0; i < SWAGS; i++) {
-    for (let b = 1; b <= BULBS_PER_SWAG; b++) {
-      const t = b / (BULBS_PER_SWAG + 1)
-      const y = 4 + 2 * t * (1 - t) * 2 * SAG // on the curve, where the bulb is clipped on
-      const slope = (1 - 2 * t) * 2 * SAG * (40 / w) // tilt it to hang along the wire
-      bulbs += `<i style="left:${(i + t) * w}%;top:${(y / 40) * 100}%;--tilt:${-Math.atan(slope / 40) * 0.6}rad;--n:${i * BULBS_PER_SWAG + b}"></i>`
-    }
-  }
-  lights.innerHTML = `<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${wire}"/></svg>${bulbs}`
-  document.body.prepend(lights)
 }
 
 function letItSnow() {
