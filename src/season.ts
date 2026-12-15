@@ -1,8 +1,12 @@
 /**
  * Christmas, all through December: the avatar wears a Santa hat, the song
- * sleeve turns red and green, and a little snow drifts down the page.
+ * sleeve turns red and green, a little snow drifts down the page, and a click
+ * on an empty bit of the desk throws a snowball at it.
  * On 1 January it all goes away by itself, and it comes back next December.
  */
+import { splat } from './sounds'
+import { currentTool } from './tools'
+
 export const isChristmas = (now = new Date()) => now.getMonth() === 11
 
 const FLAKES = 28
@@ -10,7 +14,14 @@ const FLAKES = 28
 export function setupSeason() {
   if (!isChristmas()) return
   document.documentElement.dataset.season = 'christmas'
+  letItSnow()
+  document.addEventListener('click', (e) => {
+    if (e.button !== 0 || !onEmptyDesk(e.target)) return
+    throwSnowball(e.clientX, e.clientY)
+  })
+}
 
+function letItSnow() {
   const snow = document.createElement('div')
   snow.className = 'snow'
   snow.setAttribute('aria-hidden', 'true')
@@ -25,4 +36,82 @@ export function setupSeason() {
     snow.append(flake)
   }
   document.body.append(snow)
+}
+
+/**
+ * Snowballs only land on the bare desk: never on the CV (where clicks
+ * highlight and select), on anything that can be tapped or dragged, or while
+ * a tool from the pencil case is in hand.
+ */
+const NOT_A_TARGET =
+  'a, button, input, textarea, select, label, [role="button"], [tabindex], [data-drag], [data-tap], [data-story], .sheet, .envelope, .intro, .toast, .tray, dialog'
+
+function onEmptyDesk(target: EventTarget | null) {
+  if (!(target instanceof Element) || target.closest(NOT_A_TARGET)) return false
+  if (document.documentElement.classList.contains('is-sealed') || currentTool() !== 'hand') return false
+  return !getSelection()?.toString()
+}
+
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function throwSnowball(x: number, y: number) {
+  if (still()) return land(x, y)
+
+  // thrown from just below the bottom edge, a little to one side of the target
+  const fromX = x + (Math.random() - 0.5) * innerWidth * 0.4
+  const fromY = innerHeight + 40
+  const rise = Math.min(160, (fromY - y) * 0.35) // how high the arc goes above a straight line
+
+  const ball = document.createElement('i')
+  ball.className = 'snowball'
+  ball.setAttribute('aria-hidden', 'true')
+  document.body.append(ball)
+  const at = (t: number, s: number) => ({
+    translate: `${fromX + (x - fromX) * t}px ${fromY + (y - fromY) * t - rise * 4 * t * (1 - t)}px`,
+    scale: s,
+    rotate: `${t * 300}deg`,
+  })
+  ball
+    .animate([at(0, 1.5), at(0.25, 1.3), at(0.5, 1.15), at(0.75, 1.05), at(1, 1)], { duration: 460, easing: 'cubic-bezier(.3,.6,.6,1)' })
+    .finished.then(() => {
+      ball.remove()
+      land(x, y)
+    })
+}
+
+/** The splat: a white smudge that slowly melts away, and a puff of powder flying off it. */
+function land(x: number, y: number) {
+  splat()
+  const mark = document.createElement('i')
+  mark.className = 'snow-splat'
+  mark.setAttribute('aria-hidden', 'true')
+  mark.style.translate = `${x}px ${y}px`
+  mark.style.rotate = `${Math.random() * 360}deg`
+  document.body.append(mark)
+  mark
+    .animate([{ scale: 0.3, opacity: 1 }, { scale: 1, opacity: 1, offset: 0.08 }, { scale: 1, opacity: 0.9, offset: 0.6 }, { scale: 0.92, opacity: 0 }], {
+      duration: 2600,
+      easing: 'ease-out',
+    })
+    .finished.then(() => mark.remove())
+
+  if (still()) return
+  for (let i = 0; i < 9; i++) {
+    const bit = document.createElement('i')
+    bit.className = 'snow-bit'
+    bit.setAttribute('aria-hidden', 'true')
+    document.body.append(bit)
+    const angle = (i / 9) * Math.PI * 2 + Math.random() * 0.5
+    const reach = 26 + Math.random() * 30
+    const size = 0.5 + Math.random() * 0.8
+    bit
+      .animate(
+        [
+          { translate: `${x}px ${y}px`, scale: size, opacity: 1 },
+          { translate: `${x + Math.cos(angle) * reach}px ${y + Math.sin(angle) * reach + 14}px`, scale: size * 0.6, opacity: 0 },
+        ],
+        { duration: 420 + Math.random() * 200, easing: 'cubic-bezier(.2,.7,.4,1)' },
+      )
+      .finished.then(() => bit.remove())
+  }
 }
