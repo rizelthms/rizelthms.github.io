@@ -114,3 +114,6 @@
 [data-season='christmas'] .song__month {
   color: #b3122e;
 }
+[data-season='christmas'][data-theme='pixels'] .song__month {
+  color: #ff8a99;
+}
