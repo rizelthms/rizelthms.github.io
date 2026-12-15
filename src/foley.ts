@@ -95,6 +95,16 @@ export function stampSound() {
   burst(t + 0.16 + Math.random() * 0.05, 2600 * w, 2.5, 0.1, 0.07) // the tacky peel
 }
 
+/** A snowball hitting the desk: a soft, crunchy puff with a little weight behind it. */
+export function splatSound() {
+  const { ctx } = audio()
+  const t = ctx.currentTime + 0.005
+  const w = 0.85 + Math.random() * 0.3
+  thud(t, 120 * w, 60, 0.45, 0.09) // the weight of it
+  burst(t, 1700 * w, 0.7, 0.5, 0.12) // the snow bursting apart
+  burst(t + 0.03, 4200 * w, 1.2, 0.18, 0.08) // icy crunch
+}
+
 /** A soapy bubble popping: a tiny rising chirp. */
 function pop(gain: number) {
   const { ctx, out } = audio()

@@ -7,7 +7,7 @@
  */
 import { load, press, release, setPath } from 'button-sounds'
 import { onLang, tr } from './i18n'
-import { penScratch, spongeSwish, squeak, stampSound, type Rub } from './foley'
+import { penScratch, splatSound, spongeSwish, squeak, stampSound, type Rub } from './foley'
 
 // Only the files below are copied into public/sounds.
 const SOUNDS = {
@@ -75,6 +75,13 @@ export function thump() {
   if (muted) return
   ring()
   stampSound()
+}
+
+/** A snowball landing (December only). */
+export function splat() {
+  if (muted) return
+  ring()
+  splatSound()
 }
 
 /* Sounds that last as long as a stroke. Lifting the needle cuts them off. */
