@@ -105,3 +105,9 @@
   background: #fff;
   box-shadow: 0 0 3px rgb(120 140 170 / 0.6);
 }
+
+/* the kicker sits on the red print, so it's written in snow white */
+[data-season='christmas'] .song__kicker {
+  color: #fff;
+  text-shadow: 0 0 2px #b3122e, 0 0 4px #b3122e, 0 0 7px #b3122e;
+}
