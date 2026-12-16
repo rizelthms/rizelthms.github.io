@@ -117,3 +117,67 @@
 [data-season='christmas'][data-theme='pixels'] .song__month {
   color: #ff8a99;
 }
+
+/* ---------- Santa, hiding behind the song sleeve (see hideSanta in season.ts) ---------- */
+
+.santa {
+  position: absolute;
+  top: 4%;
+  left: 54%;
+  width: 42%;
+  translate: 0 0;
+  rotate: 8deg;
+  pointer-events: none;
+}
+.santa svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 3px 4px rgb(40 30 20 / 0.3));
+}
+/* up from behind the sleeve, a look around, a wave, and back down */
+.santa.is-peeking {
+  animation: santa-peek 2.6s var(--ease-out);
+}
+@keyframes santa-peek {
+  0% { translate: 0 0; rotate: 8deg; }
+  16% { translate: 0 -96%; rotate: -4deg; }
+  24% { translate: 0 -88%; rotate: 4deg; }
+  40% { translate: 0 -90%; rotate: -3deg; }
+  80% { translate: 0 -90%; rotate: 3deg; }
+  100% { translate: 0 0; rotate: 8deg; }
+}
+.santa.is-peeking .santa__mitten {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: santa-wave 0.5s 0.45s ease-in-out 4;
+}
+@keyframes santa-wave {
+  50% { rotate: 24deg; }
+}
+.santa__says {
+  position: absolute;
+  bottom: 78%;
+  right: -52%;
+  padding: 0.15rem 0.5rem 0.25rem;
+  border-radius: 999px;
+  background: #fffdf6;
+  box-shadow: 0 4px 10px -4px rgb(40 30 20 / 0.4);
+  font: 500 1rem/1 var(--font-hand);
+  color: #b3122e;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.6;
+}
+.santa.is-peeking .santa__says {
+  animation: santa-says 2.6s ease-out;
+}
+@keyframes santa-says {
+  0%, 22% { opacity: 0; scale: 0.6; }
+  30%, 76% { opacity: 1; scale: 1; }
+  86%, 100% { opacity: 0; scale: 0.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .santa.is-peeking .santa__mitten {
+    animation: none;
+  }
+}
